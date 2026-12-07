@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Personal Developer Portfolio of R Nisarga — 3rd Semester Computer Science and Engineering Student at REVA University, Aspiring Software Engineer." />
+  <title>R Nisarga | Developer Portfolio</title>
+
+  <!-- Google Fonts: Space Grotesk, Inter, and JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Space Grotesk', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            void: '#06060c',
+            obsidian: '#0d0d16',
+            cardbg: '#12121f',
+            neonBlue: '#00f0ff',
+            skyAccent: '#38bdf8',
+            electricPurple: '#7c3aed',
+            glowPurple: '#a855f7',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Custom Cyber-Modern Dark Theme Tokens */
+    :root {
+      --bg-void: #06060c;
+      --bg-obsidian: #0d0d16;
+      --neon-blue: #00f0ff;
+      --neon-purple: #a855f7;
+    }
+
+    body {
+      background-color: var(--bg-void);
+      color: #e2e8f0;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Subtle Cyber Grid Background */
+    .cyber-grid {
+      background-size: 44px 44px;
+      background-image:
+        linear-gradient(to right, rgba(168, 85, 247, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 240, 255, 0.05) 1px, transparent 1px);
+    }
+
+    /* Neon Gradient Typography */
+    .text-gradient {
+      background: linear-gradient(135deg, #00f0ff 0%, #a855f7 55%, #ec4899 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Glassmorphism Cards with Hover Glow */
+    .glass-card {
+      background: rgba(18, 18, 31, 0.74);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(168, 85, 247, 0.2);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.35s ease,
+                  box-shadow 0.35s ease;
+    }
+
+    .glass-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(0, 240, 255, 0.48);
+      box-shadow: 0 16px 38px -10px rgba(124, 58, 237, 0.3),
+                  0 0 22px rgba(0, 240, 255, 0.14);
+    }
+
+    /* Primary Neon Gradient Button */
+    .btn-neon {
+      background: linear-gradient(135deg, #7c3aed 0%, #38bdf8 50%, #00f0ff 100%);
+      background-size: 200% 200%;
+      transition: all 0.35s ease;
+      box-shadow: 0 0 20px rgba(124, 58, 237, 0.35);
+    }
+
+    .btn-neon:hover {
+      background-position: 100% 50%;
+      box-shadow: 0 0 28px rgba(0, 240, 255, 0.5);
+      transform: translateY(-2px);
+    }
+
+    /* Scroll Reveal Animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.75s ease, transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Floating Ambient Glow Orbs */
+    @keyframes pulseFloat {
+      0%, 100% {
+        transform: translate(0, 0) scale(1);
+        opacity: 0.3;
+      }
+      50% {
+        transform: translate(18px, -22px) scale(1.08);
+        opacity: 0.46;
+      }
+    }
+
+    .orb-animate {
+      animation: pulseFloat 9s ease-in-out infinite;
+    }
+
+    /* Active Navigation Link Underline */
+    .nav-link.active {
+      color: #00f0ff;
+    }
+    .nav-link.active::after {
+      width: 100%;
+    }
+    .nav-link::after {
+      content: '';
+      display: block;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, #a855f7, #00f0ff);
+      transition: width 0.3s ease;
+      margin-top: 2px;
+    }
+    .nav-link:hover::after {
+      width: 100%;
+    }
+  </style>
+</head>
+<body class="cyber-grid selection:bg-purple-600 selection:text-white">
+
+  <!-- Ambient Background Glow Orbs -->
+  <div class="fixed inset-0 pointer-events-none overflow-hidden -z-10">
+    <div class="orb-animate absolute -top-24 -left-24 w-96 h-96 rounded-full bg-purple-700/25 blur-[125px]"></div>
+    <div class="orb-animate absolute top-1/3 -right-28 w-96 h-96 rounded-full bg-cyan-500/20 blur-[130px]" style="animation-delay: 3s;"></div>
+    <div class="orb-animate absolute bottom-0 left-1/4 w-80 h-80 rounded-full bg-indigo-600/20 blur-[120px]" style="animation-delay: 5s;"></div>
+  </div>
+
+  <!-- Sticky Glassmorphic Navigation Bar -->
+  <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-void/80 backdrop-blur-xl border-b border-purple-500/15">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        <!-- Brand Logo -->
+        <a href="#home" class="flex items-center gap-3 group">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-electricPurple to-neonBlue p-[1.5px] shadow-lg shadow-purple-500/20">
+            <div class="w-full h-full bg-obsidian rounded-[10px] flex items-center justify-center font-mono font-bold text-neonBlue group-hover:text-white transition-colors">
+              RN.
+            </div>
+          </div>
+          <div>
+            <span class="font-display font-bold text-lg tracking-tight text-white block leading-none">R Nisarga</span>
+            <span class="font-mono text-[11px] text-purple-400 tracking-wider">DEV PORTFOLIO</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300" aria-label="Primary Navigation">
+          <a href="#home" class="nav-link hover:text-neonBlue transition-colors">Home</a>
+          <a href="#about" class="nav-link hover:text-neonBlue transition-colors">About Me</a>
+          <a href="#projects" class="nav-link hover:text-neonBlue transition-colors">Projects</a>
+          <a href="#skills" class="nav-link hover:text-neonBlue transition-colors">Skills</a>
+          <a href="#career-goal" class="nav-link hover:text-neonBlue transition-colors">Career Goal</a>
+          <a href="#contact" class="nav-link hover:text-neonBlue transition-colors">Contact</a>
+        </nav>
+
+        <!-- Desktop GitHub CTA -->
+        <div class="hidden md:flex items-center">
+          <a href="https://github.com/nisarga15102007-lab" target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-mono font-medium text-neonBlue border border-cyan-400/40 bg-cyan-400/5 hover:bg-cyan-400/15 hover:border-neonBlue transition-all">
+            <i class="fa-brands fa-github text-base"></i>
+            <span>GitHub</span>
+          </a>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" aria-label="Toggle Navigation Menu" aria-expanded="false"
+                class="md:hidden p-2.5 rounded-xl text-slate-300 hover:text-neonBlue hover:bg-purple-500/10 border border-purple-500/20 transition-colors">
+          <i id="menu-icon" class="fa-solid fa-bars text-lg"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Navigation Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden bg-obsidian/95 backdrop-blur-xl border-b border-purple-500/20 px-4 pt-3 pb-6 space-y-2">
+      <a href="#home" class="mobile-nav-item block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-purple-500/15 hover:text-neonBlue transition-colors">Home</a>
+      <a href="#about" class="mobile-nav-item block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-purple-500/15 hover:text-neonBlue transition-colors">About Me</a>
+      <a href="#projects" class="mobile-nav-item block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-purple-500/15 hover:text-neonBlue transition-colors">Projects</a>
+      <a href="#skills" class="mobile-nav-item block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-purple-500/15 hover:text-neonBlue transition-colors">Skills</a>
+      <a href="#career-goal" class="mobile-nav-item block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-purple-500/15 hover:text-neonBlue transition-colors">Career Goal</a>
+      <a href="#contact" class="mobile-nav-item block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-purple-500/15 hover:text-neonBlue transition-colors">Contact</a>
+      <div class="pt-2">
+        <a href="https://github.com/nisarga15102007-lab" target="_blank" rel="noopener noreferrer"
+           class="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl text-sm font-mono text-neonBlue border border-cyan-400/40 bg-cyan-400/10">
+          <i class="fa-brands fa-github"></i>
+          <span>github.com/nisarga15102007-lab</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. HOME / HERO SECTION -->
+    <section id="home" class="min-h-screen flex items-center pt-24 pb-16 px-4 sm:px-6 lg:px-8 relative">
+      <div class="max-w-6xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+        
+        <!-- Left Hero Text -->
+        <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+          <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-purple-500/10 border border-purple-500/30 text-xs font-mono text-purple-300">
+            <span class="w-2 h-2 rounded-full bg-neonBlue animate-ping"></span>
+            <span>R Nisarga &bull; Developer Portfolio</span>
+          </div>
+
+          <h1 class="font-display text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-white leading-[1.1]">
+            Hello, I'm <span class="text-gradient">Nisarga</span>
+          </h1>
+
+          <p class="text-base sm:text-lg md:text-xl text-slate-200 font-medium max-w-2xl mx-auto lg:mx-0">
+            <span class="text-neonBlue">Computer Science and Engineering Student</span>
+            <span class="text-slate-500 mx-1.5">|</span>
+            <span class="text-purple-400">3rd Semester</span>
+            <span class="text-slate-500 mx-1.5">|</span>
+            <span class="text-white">REVA University</span>
+          </p>
+
+          <p class="text-slate-400 text-sm sm:text-base leading-relaxed max-w-xl mx-auto lg:mx-0">
+            Welcome to my personal portfolio and programming log. I am building strong foundations in software development, algorithmic problem solving, and collaborative coding workflows on my path toward becoming a Software Engineer.
+          </p>
+
+          <!-- Primary CTA Buttons -->
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+            <a href="#projects" class="btn-neon w-full sm:w-auto px-7 py-3.5 rounded-xl font-semibold text-white text-sm inline-flex items-center justify-center gap-2.5">
+              <span>View Projects</span>
+              <i class="fa-solid fa-arrow-right text-xs"></i>
+            </a>
+            <a href="https://github.com/nisarga15102007-lab" target="_blank" rel="noopener noreferrer"
+               class="w-full sm:w-auto px-7 py-3.5 rounded-xl font-semibold text-slate-200 text-sm bg-cardbg border border-purple-500/30 hover:border-neonBlue hover:text-neonBlue transition-all inline-flex items-center justify-center gap-2.5">
+              <i class="fa-brands fa-github text-lg"></i>
+              <span>GitHub Profile</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Hero Terminal Profile Card -->
+        <div class="lg:col-span-5">
+          <div class="glass-card rounded-2xl p-1 shadow-2xl">
+            <div class="bg-obsidian rounded-xl overflow-hidden border border-slate-800/80">
+              <!-- Terminal Header -->
+              <div class="flex items-center justify-between px-4 py-3 bg-[#141424] border-b border-purple-500/15">
+                <div class="flex items-center gap-2">
+                  <span class="w-3 h-3 rounded-full bg-rose-500/80"></span>
+                  <span class="w-3 h-3 rounded-full bg-amber-400/80"></span>
+                  <span class="w-3 h-3 rounded-full bg-emerald-400/80"></span>
+                </div>
+                <span class="font-mono text-xs text-slate-400">nisarga_profile.json</span>
+                <i class="fa-solid fa-code text-xs text-neonBlue"></i>
+              </div>
+              <!-- Terminal Body -->
+              <div class="p-5 sm:p-6 font-mono text-xs sm:text-sm leading-relaxed space-y-1.5 overflow-x-auto">
+                <p class="text-slate-500">// Student Developer Profile</p>
+                <p><span class="text-purple-400">const</span> <span class="text-neonBlue">student</span> = {</p>
+                <p class="pl-4"><span class="text-slate-300">name:</span> <span class="text-emerald-400">"R Nisarga"</span>,</p>
+                <p class="pl-4"><span class="text-slate-300">college:</span> <span class="text-emerald-400">"REVA University"</span>,</p>
+                <p class="pl-4"><span class="text-slate-300">branch:</span> <span class="text-emerald-400">"Computer Science and Engineering"</span>,</p>
+                <p class="pl-4"><span class="text-slate-300">semester:</span> <span class="text-amber-300">"3rd Semester"</span>,</p>
+                <p class="pl-4"><span class="text-slate-300">careerGoal:</span> <span class="text-cyan-300">"Software Engineer"</span>,</p>
+                <p class="pl-4"><span class="text-slate-300">skills:</span> [<span class="text-emerald-400">"C"</span>, <span class="text-emerald-400">"Python"</span>, <span class="text-emerald-400">"Java"</span>, <span class="text-emerald-400">"HTML"</span>, <span class="text-emerald-400">"CSS"</span>]</p>
+                <p>};</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 2. ABOUT ME SECTION -->
+    <section id="about" class="py-20 px-4 sm:px-6 lg:px-8 border-t border-purple-500/10">
+      <div class="max-w-6xl mx-auto reveal">
+        <div class="text-center max-w-2xl mx-auto mb-14">
+          <span class="font-mono text-xs uppercase tracking-widest text-neonBlue">01 // Introduction</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">About Me</h2>
+          <div class="w-16 h-1 bg-gradient-to-r from-purple-500 to-neonBlue mx-auto mt-4 rounded-full"></div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+          <!-- Narrative Bio Card -->
+          <div class="lg:col-span-7 glass-card rounded-2xl p-7 sm:p-9 flex flex-col justify-between">
+            <div>
+              <div class="inline-flex items-center gap-2 text-purple-400 font-mono text-xs mb-4">
+                <i class="fa-solid fa-terminal"></i>
+                <span>PERSONAL STATEMENT</span>
+              </div>
+              <h3 class="font-display text-2xl font-bold text-white mb-4">
+                Passionate About Programming &amp; Continuous Growth
+              </h3>
+              <p class="text-slate-200 text-base sm:text-lg leading-relaxed mb-6">
+                I am a Computer Science student passionate about programming, technology, web development, and learning new skills. I enjoy solving problems, exploring new technologies, and building practical projects.
+              </p>
+              <p class="text-slate-400 text-sm sm:text-base leading-relaxed">
+                Through my coursework and personal coding repositories, I focus on writing clear code, understanding core computer science concepts, and collaborating effectively with fellow student developers.
+              </p>
+            </div>
+
+            <div class="mt-8 pt-6 border-t border-purple-500/15 flex flex-wrap gap-3">
+              <span class="px-3.5 py-1.5 rounded-lg bg-purple-500/10 border border-purple-500/25 text-xs font-mono text-purple-300">
+                #ProblemSolving
+              </span>
+              <span class="px-3.5 py-1.5 rounded-lg bg-cyan-500/10 border border-cyan-500/25 text-xs font-mono text-neonBlue">
+                #WebDevelopment
+              </span>
+              <span class="px-3.5 py-1.5 rounded-lg bg-indigo-500/10 border border-indigo-500/25 text-xs font-mono text-indigo-300">
+                #SoftwareEngineering
+              </span>
+            </div>
+          </div>
+
+          <!-- Structured Academic Profile Highlights -->
+          <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4">
+            <div class="glass-card rounded-2xl p-4 sm:p-5 flex items-center gap-4">
+              <div class="w-11 h-11 rounded-xl bg-purple-500/15 border border-purple-500/30 flex items-center justify-center text-purple-400 shrink-0">
+                <i class="fa-solid fa-user text-lg"></i>
+              </div>
+              <div>
+                <p class="text-[11px] font-mono text-slate-400 uppercase tracking-wider">Name</p>
+                <p class="text-base font-semibold text-white">R Nisarga</p>
+              </div>
+            </div>
+
+            <div class="glass-card rounded-2xl p-4 sm:p-5 flex items-center gap-4">
+              <div class="w-11 h-11 rounded-xl bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center text-neonBlue shrink-0">
+                <i class="fa-solid fa-building-columns text-lg"></i>
+              </div>
+              <div>
+                <p class="text-[11px] font-mono text-slate-400 uppercase tracking-wider">College</p>
+                <p class="text-base font-semibold text-white">REVA University</p>
+              </div>
+            </div>
+
+            <div class="glass-card rounded-2xl p-4 sm:p-5 flex items-center gap-4">
+              <div class="w-11 h-11 rounded-xl bg-purple-500/15 border border-purple-500/30 flex items-center justify-center text-purple-400 shrink-0">
+                <i class="fa-solid fa-laptop-code text-lg"></i>
+              </div>
+              <div>
+                <p class="text-[11px] font-mono text-slate-400 uppercase tracking-wider">Branch</p>
+                <p class="text-base font-semibold text-white">Computer Science and Engineering</p>
+              </div>
+            </div>
+
+            <div class="glass-card rounded-2xl p-4 sm:p-5 flex items-center gap-4">
+              <div class="w-11 h-11 rounded-xl bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center text-neonBlue shrink-0">
+                <i class="fa-solid fa-layer-group text-lg"></i>
+              </div>
+              <div>
+                <p class="text-[11px] font-mono text-slate-400 uppercase tracking-wider">Semester</p>
+                <p class="text-base font-semibold text-white">3rd Semester</p>
+              </div>
+            </div>
+
+            <div class="glass-card rounded-2xl p-4 sm:p-5 flex items-center gap-4 sm:col-span-2 lg:col-span-1">
+              <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-purple-500/20 to-cyan-500/20 border border-cyan-400/30 flex items-center justify-center text-neonBlue shrink-0">
+                <i class="fa-solid fa-bullseye text-lg"></i>
+              </div>
+              <div>
+                <p class="text-[11px] font-mono text-slate-400 uppercase tracking-wider">Career Goal</p>
+                <p class="text-base font-semibold text-white">Software Engineer</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PROJECTS SECTION -->
+    <section id="projects" class="py-20 px-4 sm:px-6 lg:px-8 border-t border-purple-500/10 bg-obsidian/45">
+      <div class="max-w-6xl mx-auto reveal">
+        <div class="text-center max-w-2xl mx-auto mb-14">
+          <span class="font-mono text-xs uppercase tracking-widest text-neonBlue">02 // Repositories &amp; Work</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">Projects</h2>
+          <p class="text-slate-400 text-sm sm:text-base mt-3">
+            Three key repositories documenting my programming setup, problem-solving practice, and collaborative development experience.
+          </p>
+          <div class="w-16 h-1 bg-gradient-to-r from-purple-500 to-neonBlue mx-auto mt-4 rounded-full"></div>
+        </div>
+
+        <!-- 3 Separate Project Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+          
+          <!-- Project Card 1: Hello World -->
+          <article class="glass-card rounded-2xl p-7 flex flex-col justify-between group">
+            <div>
+              <div class="flex items-center justify-between mb-6">
+                <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-purple-600/25 to-cyan-500/25 border border-purple-500/30 flex items-center justify-center text-neonBlue group-hover:scale-110 transition-transform">
+                  <i class="fa-solid fa-terminal text-xl"></i>
+                </div>
+                <span class="font-mono text-xs px-3 py-1 rounded-full bg-purple-500/15 text-purple-300 border border-purple-500/25">
+                  Project 01
+                </span>
+              </div>
+
+              <h3 class="font-display text-xl font-bold text-white group-hover:text-neonBlue transition-colors mb-3">
+                Hello World
+              </h3>
+
+              <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                My beginner programming and development environment setup project created using Visual Studio Code to understand the development workflow and programming fundamentals.
+              </p>
+            </div>
+
+            <div class="pt-4 border-t border-purple-500/15">
+              <div class="flex flex-wrap gap-2 mb-5">
+                <span class="text-xs font-mono px-2.5 py-1 rounded-md bg-void/90 text-cyan-300 border border-cyan-500/20">Visual Studio Code</span>
+                <span class="text-xs font-mono px-2.5 py-1 rounded-md bg-void/90 text-purple-300 border border-purple-500/20">Fundamentals</span>
+              </div>
+
+              <a href="https://github.com/nisarga15102007-lab/Activity-1-Dev-Environment-Setup"
+                 target="_blank"
+                 rel="noopener noreferrer"
+                 class="inline-flex items-center gap-2 text-xs font-mono font-medium text-neonBlue hover:text-purple-300 transition-colors">
+                <i class="fa-brands fa-github text-sm"></i>
+                <span>View on GitHub</span>
+                <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+              </a>
+            </div>
+          </article>
+
+          <!-- Project Card 2: LeetCode Solutions -->
+          <article class="glass-card rounded-2xl p-7 flex flex-col justify-between group">
+            <div>
+              <div class="flex items-center justify-between mb-6">
+                <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-cyan-500/25 to-purple-600/25 border border-cyan-500/30 flex items-center justify-center text-purple-400 group-hover:scale-110 transition-transform">
+                  <i class="fa-solid fa-brain text-xl"></i>
+                </div>
+                <span class="font-mono text-xs px-3 py-1 rounded-full bg-cyan-500/15 text-neonBlue border border-cyan-500/25">
+                  Project 02
+                </span>
+              </div>
+
+              <h3 class="font-display text-xl font-bold text-white group-hover:text-neonBlue transition-colors mb-3">
+                LeetCode Solutions
+              </h3>
+
+              <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                My coding practice repository where I document my problem-solving progress and strengthen my algorithmic and logical thinking skills.
+              </p>
+            </div>
+
+            <div class="pt-4 border-t border-purple-500/15">
+              <div class="flex flex-wrap gap-2 mb-5">
+                <span class="text-xs font-mono px-2.5 py-1 rounded-md bg-void/90 text-cyan-300 border border-cyan-500/20">Problem Solving</span>
+                <span class="text-xs font-mono px-2.5 py-1 rounded-md bg-void/90 text-purple-300 border border-purple-500/20">Algorithms</span>
+              </div>
+
+              <a href="https://github.com/nisarga15102007-lab/leetcode-solutions"
+                 target="_blank"
+                 rel="noopener noreferrer"
+                 class="inline-flex items-center gap-2 text-xs font-mono font-medium text-neonBlue hover:text-purple-300 transition-colors">
+                <i class="fa-brands fa-github text-sm"></i>
+                <span>View on GitHub</span>
+                <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+              </a>
+            </div>
+          </article>
+
+          <!-- Project Card 3: Collaboration Log -->
+          <article class="glass-card rounded-2xl p-7 flex flex-col justify-between group">
+            <div>
+              <div class="flex items-center justify-between mb-6">
+                <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-purple-600/25 to-cyan-500/25 border border-purple-500/30 flex items-center justify-center text-neonBlue group-hover:scale-110 transition-transform">
+                  <i class="fa-solid fa-code-branch text-xl"></i>
+                </div>
+                <span class="font-mono text-xs px-3 py-1 rounded-full bg-purple-500/15 text-purple-300 border border-purple-500/25">
+                  Project 03
+                </span>
+              </div>
+
+              <h3 class="font-display text-xl font-bold text-white group-hover:text-neonBlue transition-colors mb-3">
+                Collaboration Log
+              </h3>
+
+              <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                My collaborative programming experience using GitHub, GitLens, and Live Share with my partner Nishchal Mayur.
+              </p>
+            </div>
+
+            <div class="pt-4 border-t border-purple-500/15">
+              <div class="flex flex-wrap gap-2 mb-5">
+                <span class="text-xs font-mono px-2.5 py-1 rounded-md bg-void/90 text-cyan-300 border border-cyan-500/20">GitHub</span>
+                <span class="text-xs font-mono px-2.5 py-1 rounded-md bg-void/90 text-purple-300 border border-purple-500/20">GitLens</span>
+                <span class="text-xs font-mono px-2.5 py-1 rounded-md bg-void/90 text-indigo-300 border border-indigo-500/20">Live Share</span>
+              </div>
+
+              <a href="https://github.com/nisarga15102007-lab/Activity-1-Dev-Environment-Setup"
+                 target="_blank"
+                 rel="noopener noreferrer"
+                 class="inline-flex items-center gap-2 text-xs font-mono font-medium text-neonBlue hover:text-purple-300 transition-colors">
+                <i class="fa-brands fa-github text-sm"></i>
+                <span>View on GitHub</span>
+                <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+              </a>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. SKILLS SECTION (Icon + Name Cards Only, No Percentages) -->
+    <section id="skills" class="py-20 px-4 sm:px-6 lg:px-8 border-t border-purple-500/10">
+      <div class="max-w-6xl mx-auto reveal">
+        <div class="text-center max-w-2xl mx-auto mb-14">
+          <span class="font-mono text-xs uppercase tracking-widest text-neonBlue">03 // Technical Stack</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">Skills</h2>
+          <p class="text-slate-400 text-sm sm:text-base mt-3">
+            Programming languages, web technologies, and development tools I work with.
+          </p>
+          <div class="w-16 h-1 bg-gradient-to-r from-purple-500 to-neonBlue mx-auto mt-4 rounded-full"></div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <!-- Skill 1: C Programming -->
+          <div class="glass-card rounded-2xl p-6 flex items-center gap-4 group">
+            <div class="w-12 h-12 rounded-xl bg-purple-500/15 border border-purple-500/30 flex items-center justify-center text-neonBlue font-mono font-bold text-lg shrink-0 group-hover:scale-110 transition-transform">
+              C
+            </div>
+            <h3 class="font-display font-semibold text-white text-base group-hover:text-neonBlue transition-colors">
+              C Programming
+            </h3>
+          </div>
+
+          <!-- Skill 2: Python -->
+          <div class="glass-card rounded-2xl p-6 flex items-center gap-4 group">
+            <div class="w-12 h-12 rounded-xl bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center text-neonBlue shrink-0 group-hover:scale-110 transition-transform">
+              <i class="fa-brands fa-python text-2xl"></i>
+            </div>
+            <h3 class="font-display font-semibold text-white text-base group-hover:text-neonBlue transition-colors">
+              Python
+            </h3>
+          </div>
+
+          <!-- Skill 3: Java -->
+          <div class="glass-card rounded-2xl p-6 flex items-center gap-4 group">
+            <div class="w-12 h-12 rounded-xl bg-purple-500/15 border border-purple-500/30 flex items-center justify-center text-purple-400 shrink-0 group-hover:scale-110 transition-transform">
+              <i class="fa-brands fa-java text-2xl"></i>
+            </div>
+            <h3 class="font-display font-semibold text-white text-base group-hover:text-neonBlue transition-colors">
+              Java
+            </h3>
+          </div>
+
+          <!-- Skill 4: HTML -->
+          <div class="glass-card rounded-2xl p-6 flex items-center gap-4 group">
+            <div class="w-12 h-12 rounded-xl bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center text-neonBlue shrink-0 group-hover:scale-110 transition-transform">
+              <i class="fa-brands fa-html5 text-2xl"></i>
+            </div>
+            <h3 class="font-display font-semibold text-white text-base group-hover:text-neonBlue transition-colors">
+              HTML
+            </h3>
+          </div>
+
+          <!-- Skill 5: CSS -->
+          <div class="glass-card rounded-2xl p-6 flex items-center gap-4 group">
+            <div class="w-12 h-12 rounded-xl bg-purple-500/15 border border-purple-500/30 flex items-center justify-center text-purple-400 shrink-0 group-hover:scale-110 transition-transform">
+              <i class="fa-brands fa-css3-alt text-2xl"></i>
+            </div>
+            <h3 class="font-display font-semibold text-white text-base group-hover:text-neonBlue transition-colors">
+              CSS
+            </h3>
+          </div>
+
+          <!-- Skill 6: Git and GitHub -->
+          <div class="glass-card rounded-2xl p-6 flex items-center gap-4 group">
+            <div class="w-12 h-12 rounded-xl bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center text-neonBlue shrink-0 group-hover:scale-110 transition-transform">
+              <i class="fa-brands fa-git-alt text-2xl"></i>
+            </div>
+            <h3 class="font-display font-semibold text-white text-base group-hover:text-neonBlue transition-colors">
+              Git and GitHub
+            </h3>
+          </div>
+
+          <!-- Skill 7: Visual Studio Code -->
+          <div class="glass-card rounded-2xl p-6 flex items-center gap-4 group">
+            <div class="w-12 h-12 rounded-xl bg-purple-500/15 border border-purple-500/30 flex items-center justify-center text-purple-400 shrink-0 group-hover:scale-110 transition-transform">
+              <i class="fa-solid fa-code text-xl"></i>
+            </div>
+            <h3 class="font-display font-semibold text-white text-base group-hover:text-neonBlue transition-colors">
+              Visual Studio Code
+            </h3>
+          </div>
+
+          <!-- Skill 8: Problem Solving -->
+          <div class="glass-card rounded-2xl p-6 flex items-center gap-4 group">
+            <div class="w-12 h-12 rounded-xl bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center text-neonBlue shrink-0 group-hover:scale-110 transition-transform">
+              <i class="fa-solid fa-puzzle-piece text-xl"></i>
+            </div>
+            <h3 class="font-display font-semibold text-white text-base group-hover:text-neonBlue transition-colors">
+              Problem Solving
+            </h3>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. CAREER GOAL SECTION -->
+    <section id="career-goal" class="py-20 px-4 sm:px-6 lg:px-8 border-t border-purple-500/10 bg-obsidian/45">
+      <div class="max-w-5xl mx-auto reveal">
+        <div class="glass-card rounded-3xl p-8 sm:p-12 relative overflow-hidden">
+          <div class="absolute -right-12 -top-12 w-56 h-56 rounded-full bg-purple-600/15 blur-3xl pointer-events-none"></div>
+          <div class="absolute -left-12 -bottom-12 w-56 h-56 rounded-full bg-cyan-500/15 blur-3xl pointer-events-none"></div>
+
+          <div class="relative z-10 text-center max-w-3xl mx-auto">
+            <span class="font-mono text-xs uppercase tracking-widest text-neonBlue">04 // Vision &amp; Direction</span>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2 mb-5">
+              Career Goal: <span class="text-gradient">Software Engineer</span>
+            </h2>
+            <p class="text-slate-300 text-base sm:text-lg leading-relaxed mb-10">
+              My career goal is to become a skilled <strong class="text-white font-semibold">Software Engineer</strong>. As a 3rd Semester Computer Science and Engineering student at REVA University, I am focused on building strong foundations in computer science, writing clean and maintainable code, mastering data structures and algorithms, and contributing to impactful software projects.
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-5 text-left">
+              <div class="p-5 rounded-2xl bg-void/75 border border-purple-500/20">
+                <i class="fa-solid fa-layer-group text-neonBlue text-xl mb-3"></i>
+                <h3 class="font-display font-semibold text-white text-base mb-1.5">Clean &amp; Maintainable Code</h3>
+                <p class="text-slate-400 text-xs leading-relaxed">
+                  Developing structured programming habits across C, Python, Java, and modern web technologies.
+                </p>
+              </div>
+
+              <div class="p-5 rounded-2xl bg-void/75 border border-purple-500/20">
+                <i class="fa-solid fa-diagram-project text-purple-400 text-xl mb-3"></i>
+                <h3 class="font-display font-semibold text-white text-base mb-1.5">Data Structures &amp; Algorithms</h3>
+                <p class="text-slate-400 text-xs leading-relaxed">
+                  Strengthening logical reasoning and problem-solving efficiency through consistent coding practice.
+                </p>
+              </div>
+
+              <div class="p-5 rounded-2xl bg-void/75 border border-purple-500/20">
+                <i class="fa-solid fa-rocket text-neonBlue text-xl mb-3"></i>
+                <h3 class="font-display font-semibold text-white text-base mb-1.5">Impactful Software</h3>
+                <p class="text-slate-400 text-xs leading-relaxed">
+                  Applying engineering principles and collaborative workflows to build reliable, useful software solutions.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. CONTACT SECTION -->
+    <section id="contact" class="py-20 px-4 sm:px-6 lg:px-8 border-t border-purple-500/10">
+      <div class="max-w-5xl mx-auto reveal">
+        <div class="text-center max-w-2xl mx-auto mb-14">
+          <span class="font-mono text-xs uppercase tracking-widest text-neonBlue">05 // Connect</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">Contact</h2>
+          <p class="text-slate-400 text-sm sm:text-base mt-3">
+            Connect with me through my GitHub profile to follow my coding progress, inspect my repositories, or collaborate on programming projects.
+          </p>
+          <div class="w-16 h-1 bg-gradient-to-r from-purple-500 to-neonBlue mx-auto mt-4 rounded-full"></div>
+        </div>
+
+        <div class="max-w-xl mx-auto">
+          <!-- Primary GitHub Contact Card -->
+          <div class="glass-card rounded-2xl p-7 sm:p-8 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-4 mb-5">
+                <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-electricPurple to-neonBlue flex items-center justify-center text-white text-3xl shadow-lg shadow-purple-500/25">
+                  <i class="fa-brands fa-github"></i>
+                </div>
+                <div>
+                  <h3 class="font-display font-bold text-white text-xl">Connect on GitHub</h3>
+                  <p class="text-xs font-mono text-neonBlue">@nisarga15102007-lab</p>
+                </div>
+              </div>
+
+              <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-6">
+                GitHub is the best place to view my latest code, explore my repositories, and connect with me regarding software development and collaborative learning.
+              </p>
+
+              <div class="space-y-3 mb-7 text-sm text-slate-300 bg-void/70 p-4 rounded-xl border border-purple-500/15">
+                <div class="flex items-center gap-3">
+                  <i class="fa-solid fa-user text-purple-400 w-4 text-center"></i>
+                  <span>R Nisarga</span>
+                </div>
+                <div class="flex items-center gap-3">
+                  <i class="fa-solid fa-building-columns text-neonBlue w-4 text-center"></i>
+                  <span>REVA University &bull; CSE (3rd Semester)</span>
+                </div>
+                <div class="flex items-center gap-3">
+                  <i class="fa-solid fa-bullseye text-purple-400 w-4 text-center"></i>
+                  <span>Aspiring Software Engineer</span>
+                </div>
+              </div>
+            </div>
+
+            <a href="https://github.com/nisarga15102007-lab" target="_blank" rel="noopener noreferrer"
+               class="btn-neon w-full py-3.5 px-5 rounded-xl font-mono text-xs sm:text-sm font-semibold text-white flex items-center justify-center gap-2.5">
+              <i class="fa-brands fa-github text-base"></i>
+              <span>github.com/nisarga15102007-lab</span>
+              <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Clean Footer -->
+  <footer class="border-t border-purple-500/15 bg-obsidian py-8 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+      <div>
+        <p class="font-display font-bold text-white text-base">R Nisarga</p>
+        <p class="text-xs text-slate-400 mt-0.5">
+          REVA University &bull; Computer Science and Engineering (3rd Semester)
+        </p>
+      </div>
+
+      <div class="flex items-center gap-4">
+        <a href="https://github.com/nisarga15102007-lab" target="_blank" rel="noopener noreferrer"
+           aria-label="R Nisarga GitHub Profile"
+           class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-cardbg border border-purple-500/25 text-xs font-mono text-slate-300 hover:text-neonBlue hover:border-neonBlue transition-colors">
+          <i class="fa-brands fa-github text-base"></i>
+          <span>GitHub</span>
+        </a>
+        <a href="#home" aria-label="Back to Top"
+           class="w-9 h-9 rounded-xl bg-cardbg border border-purple-500/25 flex items-center justify-center text-slate-300 hover:text-neonBlue hover:border-neonBlue transition-colors">
+          <i class="fa-solid fa-arrow-up text-xs"></i>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive JavaScript -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Mobile Navigation Drawer Toggle
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const menuIcon = document.getElementById('menu-icon');
+      const mobileNavItems = document.querySelectorAll('.mobile-nav-item');
+
+      mobileMenuBtn.addEventListener('click', () => {
+        const isHidden = mobileMenu.classList.toggle('hidden');
+        menuIcon.className = isHidden ? 'fa-solid fa-bars text-lg' : 'fa-solid fa-xmark text-lg';
+        mobileMenuBtn.setAttribute('aria-expanded', String(!isHidden));
+      });
+
+      mobileNavItems.forEach((item) => {
+        item.addEventListener('click', () => {
+          mobileMenu.classList.add('hidden');
+          menuIcon.className = 'fa-solid fa-bars text-lg';
+          mobileMenuBtn.setAttribute('aria-expanded', 'false');
+        });
+      });
+
+      // 2. Smooth Scroll Reveal Animation
+      const revealElements = document.querySelectorAll('.reveal');
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('active');
+            }
+          });
+        },
+        { threshold: 0.12 }
+      );
+
+      revealElements.forEach((el) => observer.observe(el));
+
+      // 3. Active Section Highlighting on Scroll
+      const sections = document.querySelectorAll('section[id]');
+      const navLinks = document.querySelectorAll('.nav-link');
+
+      window.addEventListener('scroll', () => {
+        let currentId = '';
+        const scrollPosition = window.scrollY + 140;
+
+        sections.forEach((section) => {
+          const top = section.offsetTop;
+          const height = section.offsetHeight;
+          if (scrollPosition >= top && scrollPosition < top + height) {
+            currentId = section.getAttribute('id');
+          }
+        });
+
+        navLinks.forEach((link) => {
+          link.classList.remove('active');
+          if (link.getAttribute('href') === `#${currentId}`) {
+            link.classList.add('active');
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>
